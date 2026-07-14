@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  # ── MongoDB ──────────────────────────────────────────────────────────────────
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - '27017:27017'
+    environment:
+      MONGO_INITDB_DATABASE: ai-chat-app
+    networks:
+      - chat-net
+
+  # ── Redis ─────────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    ports:
+      - '6379:6379'
+    networks:
+      - chat-net
+
+  # ── Backend ───────────────────────────────────────────────────────────────────
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: ./server/.env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/ai-chat-app
+      REDIS_URL: redis://redis:6379
+      NODE_ENV: production
+    ports:
+      - '5000:5000'
+    depends_on:
+      - mongo
+      - redis
+    networks:
+      - chat-net
+
+  # ── Frontend ──────────────────────────────────────────────────────────────────
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+    depends_on:
+      - server
+    networks:
+      - chat-net
+
+volumes:
+  mongo_data:
+  redis_data:
+
+networks:
+  chat-net:
+    driver: bridge

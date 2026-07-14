@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --surface3: #222230;
+    --border: #2a2a3a;
+    --border2: #3a3a50;
+    --text: #e8e8f0;
+    --text-muted: #6b6b8a;
+    --text-subtle: #4a4a65;
+    --accent: #6c63ff;
+    --accent-hover: #5a4ee0;
+    --accent-light: rgba(108, 99, 255, 0.15);
+    --green: #43e97b;
+    --red: #ff6584;
+    --yellow: #f7971e;
+    --cyan: #38f9d7;
+  }
+
+  * {
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a3a transparent;
+  }
+
+  *::-webkit-scrollbar { width: 4px; height: 4px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 99px; }
+  *::-webkit-scrollbar-thumb:hover { background: #3a3a50; }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: rgba(108, 99, 255, 0.3); }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm
+      bg-primary-500 text-white hover:bg-primary-600 active:scale-95
+      transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply flex items-center justify-center gap-2 px-3 py-2 rounded-lg font-medium text-sm
+      text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface3)]
+      transition-all duration-150;
+  }
+
+  .btn-danger {
+    @apply flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm
+      bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20
+      transition-all duration-150;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl text-sm
+      bg-[var(--surface2)] border border-[var(--border)]
+      text-[var(--text)] placeholder-[var(--text-subtle)]
+      focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500/30
+      transition-all duration-150;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-[var(--surface)] border border-[var(--border)] rounded-2xl;
+  }
+
+  /* Avatar */
+  .avatar {
+    @apply rounded-full object-cover flex-shrink-0;
+  }
+
+  /* Status dot */
+  .status-dot {
+    @apply absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-[var(--surface)];
+  }
+  .status-online { @apply bg-[var(--green)]; }
+  .status-away   { @apply bg-[var(--yellow)]; }
+  .status-offline { @apply bg-[var(--text-subtle)]; }
+
+  /* Message bubble */
+  .bubble-out {
+    @apply bg-primary-600 text-white rounded-2xl rounded-br-sm px-4 py-2.5;
+  }
+  .bubble-in {
+    @apply bg-[var(--surface2)] text-[var(--text)] rounded-2xl rounded-bl-sm px-4 py-2.5
+      border border-[var(--border)];
+  }
+
+  /* Typing dots */
+  .typing-dot {
+    @apply w-2 h-2 rounded-full bg-[var(--text-muted)];
+    animation: bounceDot 1.4s infinite ease-in-out;
+  }
+  .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+  .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+}
+
+/* Prose for AI summary output */
+.prose-dark p   { color: var(--text); line-height: 1.7; margin-bottom: 0.5rem; }
+.prose-dark li  { color: var(--text-muted); margin-bottom: 0.25rem; }
+.prose-dark ul  { padding-left: 1.25rem; }
+.prose-dark strong { color: var(--text); }
+
+/* Message link styling */
+.message-content a {
+  color: #a29bff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Code block inside messages */
+.message-content pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.message-content code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  background: var(--surface3);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
